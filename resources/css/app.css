@@ -6,6 +6,35 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-primary: #0f2b5b;
+    --color-primary-container: #142f5f;
+    --color-primary-soft: #edf0ff;
+    --color-on-primary-container: #d9e2ff;
+    --color-accent: #d4a017;
+    --color-accent-container: #ffefd5;
+    --color-on-accent-container: #5c4300;
+    --color-background: #faf8fd;
+    --color-surface: #ffffff;
+    --color-surface-low: #f4f3f8;
+    --color-surface-container: #efedf2;
+    --color-on-surface: #1a1b1f;
+    --color-on-surface-variant: #44474f;
+    --color-outline: #747780;
+    --color-outline-variant: #d5d7e0;
+    --color-success-container: #dcfce7;
+    --color-on-success-container: #14532d;
+    --font-display: 'Crimson Pro', Georgia, serif;
+    --font-body: 'Lato', Arial, sans-serif;
+    --font-mono: 'Source Code Pro', Consolas, monospace;
+}
+
+[x-cloak] { display: none !important; }
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); }
+
+.prose-copy p + p { margin-top: 1.25rem; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
 }

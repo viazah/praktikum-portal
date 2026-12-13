@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin — Universitas Republik Indonesia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F2B5B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#142F5F',
+        'on-primary-container': '#D9E2FF',
+        'primary-soft': '#EDF0FF',
+        'on-primary-soft': '#0F2B5B',
+        'accent': '#D4A017',
+        'on-accent': '#261A00',
+        'accent-container': '#FFEFD5',
+        'on-accent-container': '#5C4300',
+        'background': '#FAF8FD',
+        'on-background': '#1A1B1F',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F4F3F8',
+        'surface-container': '#EFEDF2',
+        'surface-container-high': '#E9E7EC',
+        'on-surface': '#1A1B1F',
+        'on-surface-variant': '#44474F',
+        'outline': '#747780',
+        'outline-variant': '#D5D7E0',
+        'success': '#1B6E3A',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#987100',
+        'on-warning': '#070707',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['38px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Admin Sidebar -->
+    <aside class="w-64 min-h-[1024px] bg-primary text-on-primary flex flex-col justify-between shrink-0 border-r border-primary-container" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <!-- Brand Header -->
+        <div class="h-20 px-gutter-lg flex items-center gap-gutter-sm border-b border-primary-container">
+          <div class="w-10 h-10 rounded bg-accent text-on-accent flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">account_balance</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-primary leading-tight">PORTAL ADMIN URI</span>
+            <span class="font-body text-body-sm text-on-primary-container">Sistem Informasi Konten</span>
+          </div>
+        </div>
+
+        <!-- Sidebar Navigation -->
+        <nav aria-label="Menu Admin" class="p-gutter-md flex flex-col gap-1">
+          <a href="DashboardAdmin.html" class="flex items-center gap-gutter-sm px-gutter-md py-3 rounded bg-primary-container text-accent font-label text-label-lg border-l-4 border-accent">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../kelola-berita/KelolaBerita.html" class="flex items-center gap-gutter-sm px-gutter-md py-3 rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">newspaper</span>
+            <span>Kelola Berita</span>
+          </a>
+          <a href="#pengumuman" class="flex items-center gap-gutter-sm px-gutter-md py-3 rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">campaign</span>
+            <span>Pengumuman</span>
+          </a>
+          <a href="#program-studi" class="flex items-center gap-gutter-sm px-gutter-md py-3 rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+            <span>Program Studi</span>
+          </a>
+          <a href="#fasilitas" class="flex items-center gap-gutter-sm px-gutter-md py-3 rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">domain</span>
+            <span>Fasilitas Kampus</span>
+          </a>
+          <a href="#pengaturan" class="flex items-center gap-gutter-sm px-gutter-md py-3 rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            <span>Pengaturan Sistem</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Return & Logout -->
+      <div class="p-gutter-md border-t border-primary-container flex flex-col gap-2">
+        <a href="../beranda/Beranda.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">public</span>
+          <span>Lihat Portal Publik</span>
+        </a>
+        <a href="../login-admin/LoginAdmin.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-on-primary-container hover:bg-primary-container hover:text-accent font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Keluar</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Admin Top Header -->
+      <header class="h-20 bg-surface border-b border-outline-variant px-gutter-xl flex items-center justify-between">
+        <div>
+          <h1 class="font-headline text-headline-md text-on-surface">Dashboard Ringkasan</h1>
+          <p class="font-body text-body-sm text-on-surface-variant">Pemantauan konten portal dan aktivitas redaksi Universitas Republik Indonesia</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-lg">
+          <a href="../kelola-berita/KelolaBerita.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Tambah Berita</span>
+          </a>
+
+          <div class="flex items-center gap-gutter-sm pl-gutter-md border-l border-outline-variant">
+            <div class="w-10 h-10 rounded-full bg-primary-soft text-primary flex items-center justify-center font-label text-label-lg">HW</div>
+            <div class="flex flex-col">
+              <span class="font-title text-title-md text-on-surface leading-tight">Dr. Hendra Wijaya</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Administrator Utama</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Content -->
+      <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- KPI Metrics Row -->
+        <section aria-label="Statistik Utama" class="grid grid-cols-4 gap-gutter-lg">
+          <div class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-variant uppercase">Berita Terbit</span>
+              <span class="w-9 h-9 rounded bg-primary-soft text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">article</span>
+              </span>
+            </div>
+            <span class="font-headline text-display-md text-primary tabular-nums">148</span>
+            <span class="font-body text-body-sm text-success font-bold">+12 artikel bulan ini</span>
+          </div>
+
+          <div class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-variant uppercase">Pengumuman Aktif</span>
+              <span class="w-9 h-9 rounded bg-accent-container text-on-accent-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">campaign</span>
+              </span>
+            </div>
+            <span class="font-headline text-display-md text-primary tabular-nums">12</span>
+            <span class="font-body text-body-sm text-on-surface-variant">4 pengumuman prioritas</span>
+          </div>
+
+          <div class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-variant uppercase">Program Studi</span>
+              <span class="w-9 h-9 rounded bg-primary-soft text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+              </span>
+            </div>
+            <span class="font-headline text-display-md text-primary tabular-nums">42</span>
+            <span class="font-body text-body-sm text-on-surface-variant">34 terakreditasi Unggul</span>
+          </div>
+
+          <div class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-variant uppercase">Kunjungan Portal</span>
+              <span class="w-9 h-9 rounded bg-success-container text-on-success-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">trending_up</span>
+              </span>
+            </div>
+            <span class="font-headline text-display-md text-primary tabular-nums">84.320</span>
+            <span class="font-body text-body-sm text-success font-bold">+18,4% dari bulan lalu</span>
+          </div>
+        </section>
+
+        <!-- Two-Column Workspace -->
+        <div class="grid grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Publikasi Terkini Table (8 Cols) -->
+          <section class="col-span-8 flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-on-surface">Publikasi Berita Terkini</h2>
+              <a href="../kelola-berita/KelolaBerita.html" class="font-label text-label-lg text-primary hover:underline">Kelola Semua Berita</a>
+            </div>
+
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded-md border border-outline-variant bg-surface">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant uppercase"><span data-design-text-token="label-md">Judul Artikel</span></th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant uppercase"><span data-design-text-token="label-md">Kategori</span></th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant uppercase"><span data-design-text-token="label-md">Tanggal</span></th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant uppercase"><span data-design-text-token="label-md">Status</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant">
+                  <tr class="hover:bg-surface-container-low transition-colors">
+                    <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface"><span data-design-text-token="body-md">URI Kukuhkan 2.450 Wisudawan Periode Desember 2026</span></td>
+                    <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant"><span data-design-text-token="body-md">Institusi</span></td>
+                    <td class="px-gutter-md py-3.5 font-mono text-mono-md text-on-surface-variant tabular-nums"><span data-design-text-token="mono-md">11 Des 2026</span></td>
+                    <td class="px-gutter-md py-3.5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Terbit</span></td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-low transition-colors">
+                    <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Inovasi Panel Surya Efisiensi Tinggi Raih Paten Nasional</span></td>
+                    <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant"><span data-design-text-token="body-md">Riset</span></td>
+                    <td class="px-gutter-md py-3.5 font-mono text-mono-md text-on-surface-variant tabular-nums"><span data-design-text-token="mono-md">08 Des 2026</span></td>
+                    <td class="px-gutter-md py-3.5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Terbit</span></td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-low transition-colors">
+                    <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Simposium Internasional Ekonomi Hijau Digelar di Kampus</span></td>
+                    <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant"><span data-design-text-token="body-md">Akademik</span></td>
+                    <td class="px-gutter-md py-3.5 font-mono text-mono-md text-on-surface-variant tabular-nums"><span data-design-text-token="mono-md">04 Des 2026</span></td>
+                    <td class="px-gutter-md py-3.5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Terbit</span></td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-low transition-colors">
+                    <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Rancangan Kalender Akademik Tahun Ajaran 2027/2028</span></td>
+                    <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant"><span data-design-text-token="body-md">Akademik</span></td>
+                    <td class="px-gutter-md py-3.5 font-mono text-mono-md text-on-surface-variant tabular-nums"><span data-design-text-token="mono-md">11 Des 2026</span></td>
+                    <td class="px-gutter-md py-3.5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Draf</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Distribusi & Agenda (4 Cols) -->
+          <aside class="col-span-4 flex flex-col gap-gutter-lg">
+            <div class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <h2 class="font-title text-title-lg text-on-surface">Kategori Berita</h2>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex flex-col gap-1">
+                  <div class="flex justify-between font-body text-body-sm">
+                    <span>Akademik</span>
+                    <span class="font-mono tabular-nums font-bold">58</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+                    <div class="h-full bg-primary w-3/4"></div>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <div class="flex justify-between font-body text-body-sm">
+                    <span>Riset &amp; Inovasi</span>
+                    <span class="font-mono tabular-nums font-bold">44</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+                    <div class="h-full bg-accent w-3/5"></div>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <div class="flex justify-between font-body text-body-sm">
+                    <span>Institusi &amp; Kerja Sama</span>
+                    <span class="font-mono tabular-nums font-bold">46</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+                    <div class="h-full bg-primary-container w-2/3"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <h2 class="font-title text-title-lg text-on-surface">Agenda Redaksi</h2>
+              <ul class="divide-y divide-outline-variant">
+                <li class="py-2.5 flex items-center justify-between">
+                  <span class="font-body text-body-md text-on-surface">Rilis Hasil Seleksi Beasiswa</span>
+                  <span class="font-mono text-mono-md text-primary tabular-nums">14 Des</span>
+                </li>
+                <li class="py-2.5 flex items-center justify-between">
+                  <span class="font-body text-body-md text-on-surface">Liputan Dies Natalis URI</span>
+                  <span class="font-mono text-mono-md text-primary tabular-nums">18 Des</span>
+                </li>
+                <li class="py-2.5 flex items-center justify-between">
+                  <span class="font-body text-body-md text-on-surface">Pembaruan Panduan PMB 2027</span>
+                  <span class="font-mono text-mono-md text-primary tabular-nums">22 Des</span>
+                </li>
+              </ul>
+            </div>
+          </aside>
+
+        </div>
+      </main>
+    </div>
+
+  </div>
+
+
+</body></html>

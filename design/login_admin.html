@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Admin — Universitas Republik Indonesia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F2B5B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#142F5F',
+        'on-primary-container': '#D9E2FF',
+        'primary-soft': '#EDF0FF',
+        'on-primary-soft': '#0F2B5B',
+        'accent': '#D4A017',
+        'on-accent': '#261A00',
+        'accent-container': '#FFEFD5',
+        'on-accent-container': '#5C4300',
+        'background': '#FAF8FD',
+        'on-background': '#1A1B1F',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F4F3F8',
+        'surface-container': '#EFEDF2',
+        'surface-container-high': '#E9E7EC',
+        'on-surface': '#1A1B1F',
+        'on-surface-variant': '#44474F',
+        'outline': '#747780',
+        'outline-variant': '#D5D7E0',
+        'success': '#1B6E3A',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#987100',
+        'on-warning': '#070707',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['38px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Minimal Return Bar -->
+    <header class="w-full max-w-7xl mx-auto px-page-margin py-gutter-lg flex items-center justify-between">
+      <a href="../beranda/Beranda.html" class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-primary hover:underline">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        <span>Kembali ke Portal Publik URI</span>
+      </a>
+      <span class="font-mono text-mono-md text-on-surface-variant">SSO Admin • v2.4</span>
+    </header>
+
+    <!-- Centered Login Card -->
+    <main class="flex-1 flex items-center justify-center px-page-margin py-gutter-xl">
+      <div class="w-full max-w-md bg-surface border border-outline-variant rounded-md overflow-hidden">
+        <!-- Navy & Gold Header Banner -->
+        <div class="bg-primary text-on-primary px-gutter-xl py-gutter-lg border-b-4 border-accent flex flex-col items-center text-center gap-gutter-sm">
+          <div class="w-14 h-14 rounded-md bg-accent text-on-accent flex items-center justify-center">
+            <span class="material-symbols-outlined text-display-md" aria-hidden="true">account_balance</span>
+          </div>
+          <div>
+            <h1 class="font-headline text-headline-md text-on-primary">Portal Administrasi URI</h1>
+            <p class="font-body text-body-sm text-on-primary-container mt-1">Sistem Pengelolaan Berita &amp; Informasi Resmi</p>
+          </div>
+        </div>
+
+        <!-- Login Form -->
+        <form action="../dashboard-admin/DashboardAdmin.html" class="p-gutter-xl flex flex-col gap-gutter-lg">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Email Institusi</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-on-surface-variant text-title-lg pointer-events-none">mail</span>
+              <input type="email" value="hendra.wijaya@uri.ac.id" placeholder="nama@uri.ac.id" inputmode="email" required class="w-full rounded border border-outline-variant bg-surface pl-10 pr-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Gunakan akun staf resmi berdomain @uri.ac.id.</span>
+          </label>
+
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Kata Sandi</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-on-surface-variant text-title-lg pointer-events-none">lock</span>
+              <input id="admin-password" type="password" value="••••••••••••" placeholder="Masukkan kata sandi" autocomplete="current-password" required class="w-full rounded border border-outline-variant bg-surface pl-10 pr-10 py-2.5 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+              <button type="button" onclick="togglePassword()" aria-label="Tampilkan atau sembunyikan kata sandi" class="absolute right-3 text-on-surface-variant hover:text-primary cursor-pointer">
+                <span id="eye-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <div class="flex items-center justify-between">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" checked class="rounded border-outline-variant text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface-variant">Ingat sesi saya</span>
+            </label>
+            <a href="#lupa-sandi" class="font-label text-label-md text-primary hover:underline">Lupa kata sandi?</a>
+          </div>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">login</span>
+            <span data-design-text-token="label-lg">Masuk ke Dashboard Admin</span>
+          </button>
+
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
+            <p class="font-body text-body-sm text-on-surface-variant">
+              Akses ini diawasi oleh Pusat Teknologi Informasi URI. Aktivitas login tercatat secara otomatis.
+            </p>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <!-- Footer Note -->
+    <footer class="py-gutter-lg text-center font-body text-body-sm text-on-surface-variant">
+      © 2026 Universitas Republik Indonesia — Direktorat Sistem Informasi Kampus
+    </footer>
+
+  </div>
+
+  <script>
+    function togglePassword() {
+      const input = document.getElementById('admin-password');
+      const icon = document.getElementById('eye-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+  </script>
+
+
+</body></html>

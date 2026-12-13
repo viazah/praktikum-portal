@@ -1,0 +1,445 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar &amp; Detail Berita — Universitas Republik Indonesia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F2B5B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#142F5F',
+        'on-primary-container': '#D9E2FF',
+        'primary-soft': '#EDF0FF',
+        'on-primary-soft': '#0F2B5B',
+        'accent': '#D4A017',
+        'on-accent': '#261A00',
+        'accent-container': '#FFEFD5',
+        'on-accent-container': '#5C4300',
+        'background': '#FAF8FD',
+        'on-background': '#1A1B1F',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F4F3F8',
+        'surface-container': '#EFEDF2',
+        'surface-container-high': '#E9E7EC',
+        'on-surface': '#1A1B1F',
+        'on-surface-variant': '#44474F',
+        'outline': '#747780',
+        'outline-variant': '#D5D7E0',
+        'success': '#1B6E3A',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#987100',
+        'on-warning': '#070707',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['38px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Institutional Utility Bar (Shell Parity) -->
+    <div class="bg-primary-container text-on-primary-container border-b border-primary">
+      <div class="max-w-7xl mx-auto px-page-margin py-2 flex items-center justify-between text-body-sm">
+        <div class="flex items-center gap-gutter-lg">
+          <span class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-body-md text-accent" aria-hidden="true">call</span>
+            <span>(021) 5082-1945</span>
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-body-md text-accent" aria-hidden="true">mail</span>
+            <span>humas@uri.ac.id</span>
+          </span>
+        </div>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="#sistem-informasi" class="hover:text-on-primary transition-colors duration-state-change">SIAKAD</a>
+          <a href="#sistem-informasi" class="hover:text-on-primary transition-colors duration-state-change">Perpustakaan</a>
+          <a href="#sistem-informasi" class="hover:text-on-primary transition-colors duration-state-change">PMB 2027</a>
+          <a href="../login-admin/LoginAdmin.html" class="inline-flex items-center gap-1 text-accent font-bold hover:underline">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">admin_panel_settings</span>
+            <span>Portal Admin</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navbar (Shell Parity) -->
+    <header class="bg-primary text-on-primary sticky top-0 z-30 border-b-2 border-accent">
+      <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../beranda/Beranda.html" class="flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded bg-accent text-on-accent flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">account_balance</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-on-primary leading-tight">UNIVERSITAS REPUBLIK INDONESIA</span>
+            <span class="font-body text-body-sm text-on-primary-container">Unggul, Berintegritas, Mengabdi untuk Bangsa</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi Utama" class="flex items-center gap-gutter-lg">
+          <a href="../beranda/Beranda.html" class="font-label text-label-lg text-on-primary hover:text-accent transition-colors duration-state-change py-1">Beranda</a>
+          <a href="../beranda/Beranda.html#sambutan" class="font-label text-label-lg text-on-primary hover:text-accent transition-colors duration-state-change py-1">Profil</a>
+          <a href="../beranda/Beranda.html#program-studi" class="font-label text-label-lg text-on-primary hover:text-accent transition-colors duration-state-change py-1">Program Studi</a>
+          <a href="DaftarDanDetailBerita.html" class="font-label text-label-lg text-accent border-b-2 border-accent py-1">Berita</a>
+          <a href="../beranda/Beranda.html#pengumuman" class="font-label text-label-lg text-on-primary hover:text-accent transition-colors duration-state-change py-1">Pengumuman</a>
+          <a href="../beranda/Beranda.html#fasilitas" class="font-label text-label-lg text-on-primary hover:text-accent transition-colors duration-state-change py-1">Fasilitas</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../beranda/Beranda.html#program-studi" data-component-id="button-accent" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-accent text-on-accent font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+            <span data-design-text-token="label-lg">Pendaftaran PMB</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Header & Filter Bar -->
+    <section class="bg-surface border-b border-outline-variant py-gutter-lg">
+      <div class="max-w-7xl mx-auto px-page-margin flex items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-1">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body text-body-sm text-on-surface-variant">
+            <a href="../beranda/Beranda.html" class="hover:text-primary">Beranda</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-primary font-bold">Berita &amp; Artikel</span>
+          </nav>
+          <h1 class="font-headline text-headline-lg text-on-surface">Pusat Berita Universitas</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-xs bg-surface-container-low p-1 rounded border border-outline-variant">
+            <button type="button" onclick="filterCategory(&#39;Semua&#39;)" class="cat-btn px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md cursor-pointer">Semua</button>
+            <button type="button" onclick="filterCategory(&#39;Institusi&#39;)" class="cat-btn px-3 py-1.5 rounded text-on-surface-variant hover:text-primary font-label text-label-md cursor-pointer">Institusi</button>
+            <button type="button" onclick="filterCategory(&#39;Riset&#39;)" class="cat-btn px-3 py-1.5 rounded text-on-surface-variant hover:text-primary font-label text-label-md cursor-pointer">Riset</button>
+            <button type="button" onclick="filterCategory(&#39;Akademik&#39;)" class="cat-btn px-3 py-1.5 rounded text-on-surface-variant hover:text-primary font-label text-label-md cursor-pointer">Akademik</button>
+          </div>
+
+          <div class="relative flex items-center w-64">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-on-surface-variant text-title-md pointer-events-none">search</span>
+            <input type="search" id="search-news" oninput="searchNews(this.value)" placeholder="Cari judul berita..." class="w-full rounded border border-outline-variant bg-surface pl-9 pr-3 py-2 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Master-Detail Content -->
+    <main class="flex-1 py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Detail Berita (Left 8 Cols) -->
+        <article class="col-span-8 bg-surface border border-outline-variant rounded-md overflow-hidden">
+          <img id="detail-image" src="https://lh3.googleusercontent.com/aida/ALJJyrBaSmltCV4fEthW1WV03JA3YdOAADqcuBGPl2W0wKeavll0b6jvR8Y_EbdjjeaMtyZ__Op4iUmsygU9M36iBr4AjxXq0joYaMnHioYmX5jLXZBHmFZ5iMcVkI0i2_eA2eE8-3W62I2LRpl4fimyTp9upl45BVow8imITIa3rKGIyhBNPXSPVnCtZvIqzU9VIy77f38qRSwhICourkX9DZeEbgQ7U19xUWrImCLeKh4qPrXxDJpTNZB1Xw" alt="Wisuda Sarjana dan Pascasarjana URI Tahun 2026" class="w-full h-[380px] object-cover">
+
+          <div class="p-gutter-xl flex flex-col gap-gutter-lg">
+            <header class="flex flex-col gap-gutter-sm border-b border-outline-variant pb-gutter-lg">
+              <div class="flex items-center gap-gutter-md">
+                <span id="detail-category" class="inline-flex items-center px-3 py-1 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-md">Institusi</span>
+                <span id="detail-date" class="font-mono text-mono-md text-on-surface-variant tabular-nums">11 Desember 2026</span>
+                <span class="text-on-surface-variant">•</span>
+                <span id="detail-author" class="font-body text-body-sm text-on-surface-variant">Oleh Biro Humas &amp; Protokol URI</span>
+              </div>
+              <h2 id="detail-title" class="font-display text-display-md text-on-surface text-balance">
+                URI Kukuhkan 2.450 Wisudawan Periode Desember 2026 di Auditorium Utama
+              </h2>
+            </header>
+
+            <div id="detail-body" class="flex flex-col gap-gutter-md font-body text-body-lg text-on-surface leading-relaxed max-w-prose">
+              <p class="text-pretty">
+                <strong>JAKARTA</strong> — Universitas Republik Indonesia (URI) secara resmi mengukuhkan 2.450 lulusan dari program Sarjana, Magister, dan Doktor pada upacara wisuda periode Desember 2026 yang diselenggarakan di Auditorium Utama Kampus Terpadu Nusantara.
+              </p>
+              <p class="text-pretty">
+                Dalam pidato pengukuhannya, Rektor Prof. Dr. Ir. Agung Pratama, M.Sc. menyampaikan bahwa sebanyak 38 persen lulusan tahun ini berhasil meraih predikat kelulusan dengan pujian (<em>cumlaude</em>) serta menghasilkan lebih dari 410 publikasi ilmiah terindeks nasional dan internasional.
+              </p>
+              <blockquote class="bg-primary-soft border-l-4 border-accent p-gutter-md rounded-r font-body text-body-md text-primary">
+                &#34;Gelar akademik bukan sekadar pengakuan formal, melainkan amanah keilmuan untuk menghadirkan solusi nyata bagi masyarakat, industri, dan kemajuan negara.&#34;
+              </blockquote>
+              <p class="text-pretty">
+                Selain pengukuhan lulusan, universitas juga memberikan penghargaan Adhi Karya Akademik kepada 12 mahasiswa berprestasi di bidang inovasi teknologi bersih, kebijakan publik, dan kewirausahaan sosial.
+              </p>
+            </div>
+
+            <footer class="pt-gutter-lg border-t border-outline-variant flex items-center justify-between">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-label text-label-md text-on-surface-variant">Bagikan Artikel:</span>
+                <button type="button" class="px-3 py-1.5 rounded border border-outline-variant text-primary font-label text-label-md hover:bg-surface-container-low cursor-pointer">Salin Tautan</button>
+              </div>
+              <a href="../beranda/Beranda.html" class="inline-flex items-center gap-1 font-label text-label-lg text-primary hover:underline">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+                <span>Kembali ke Beranda</span>
+              </a>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Daftar Berita Sidebar (Right 4 Cols) -->
+        <aside class="col-span-4 flex flex-col gap-gutter-lg">
+          <div class="bg-surface border border-outline-variant rounded-md overflow-hidden">
+            <div class="bg-primary text-on-primary px-gutter-lg py-gutter-md border-b-2 border-accent flex items-center justify-between">
+              <h2 class="font-title text-title-lg">Daftar Berita Terkini</h2>
+              <span class="font-mono text-mono-md text-accent tabular-nums">4 Artikel</span>
+            </div>
+
+            <div id="news-list" class="divide-y divide-outline-variant">
+              <button type="button" onclick="selectNews(0)" class="news-item w-full text-left p-gutter-md bg-primary-soft/60 hover:bg-primary-soft transition-colors flex gap-gutter-md items-start cursor-pointer" data-cat="Institusi">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBaSmltCV4fEthW1WV03JA3YdOAADqcuBGPl2W0wKeavll0b6jvR8Y_EbdjjeaMtyZ__Op4iUmsygU9M36iBr4AjxXq0joYaMnHioYmX5jLXZBHmFZ5iMcVkI0i2_eA2eE8-3W62I2LRpl4fimyTp9upl45BVow8imITIa3rKGIyhBNPXSPVnCtZvIqzU9VIy77f38qRSwhICourkX9DZeEbgQ7U19xUWrImCLeKh4qPrXxDJpTNZB1Xw" alt="Wisuda URI" class="w-20 h-16 rounded object-cover shrink-0">
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-primary uppercase">Institusi • 11 Des 2026</span>
+                  <h3 class="font-title text-title-md text-on-surface leading-snug">URI Kukuhkan 2.450 Wisudawan Periode Desember 2026</h3>
+                </div>
+              </button>
+
+              <button type="button" onclick="selectNews(1)" class="news-item w-full text-left p-gutter-md hover:bg-surface-container-low transition-colors flex gap-gutter-md items-start cursor-pointer" data-cat="Riset">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAKF5uj9FzvOY3p89LJlDRz1ukO2iLTkaA0S0b1y2eMIlgv9-aPqxOFskBfcOUv_BZRlWYNZEVPFXskStFm-z_jCz1TmxTVeZc8s19ZIr6qibknFbzNmnVNFsbarF57bx9ermKMLpPosM8IUKbOvFMBnDUG_oIUcqSFKozCepIgJqw3jBTdj_Gevl0MIRLxX_e8Odi6lm1EfuY6rn9yEk973hJDQLfjds1QnHgGfTD-Xx8nzhEK3g" alt="Riset Panel Surya" class="w-20 h-16 rounded object-cover shrink-0">
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-primary uppercase">Riset • 08 Des 2026</span>
+                  <h3 class="font-title text-title-md text-on-surface leading-snug">Inovasi Panel Surya Efisiensi Tinggi Raih Paten Nasional</h3>
+                </div>
+              </button>
+
+              <button type="button" onclick="selectNews(2)" class="news-item w-full text-left p-gutter-md hover:bg-surface-container-low transition-colors flex gap-gutter-md items-start cursor-pointer" data-cat="Akademik">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDnHgkSvLIBRYABdBI1jBz1NLpfoSjvj2VSuUrDnsZNkR13LaX0Ujbzgspyh_HEFrVqS3T3vTs_njFGWfiyBBI37q6GG7OYGb5jsE5XlBdDy2ECD64I6OABYvyTPr9BTgdv-lXZBgoDC1-mHC3JhhxptwU43i58GV5-Q3TQ1Qv5zMXpS6M_8RFE5CACw3HT2nLAW_puR7mFb34UyIbug7goWZ2oRNf9JnlOlIrPNAv3Srqwxsf0rMVfjQ" alt="Simposium Internasional" class="w-20 h-16 rounded object-cover shrink-0">
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-primary uppercase">Akademik • 04 Des 2026</span>
+                  <h3 class="font-title text-title-md text-on-surface leading-snug">Simposium Internasional Ekonomi Hijau Digelar di Kampus</h3>
+                </div>
+              </button>
+
+              <button type="button" onclick="selectNews(3)" class="news-item w-full text-left p-gutter-md hover:bg-surface-container-low transition-colors flex gap-gutter-md items-start cursor-pointer" data-cat="Akademik">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCryiTlafMdEtzLSgqTXDfBKpS0Rm-a3ogk_F4G8xt4pN33ES0JTT3QnGiurKZqSpolTjMzzupHLH11v9mpVIbOArnhI1rzjZFUz0_YuNZZ0xhJARLayNfrgJ7Bz-j-wkfMhzCmCL3BGNAUM2UqjmbnU768xXjDBi534DRnjrFjvgCqZtMsVpIKhdY4WI6-A3PrpKBHOk7wzhuoqfOoykUNVN1oLW1rIXH_gsatUcDkTUJun_8gqrseDHk" alt="Perpustakaan Digital" class="w-20 h-16 rounded object-cover shrink-0">
+                <div class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-primary uppercase">Akademik • 01 Des 2026</span>
+                  <h3 class="font-title text-title-md text-on-surface leading-snug">Peresmian Layanan Akses Jurnal Global 24 Jam bagi Mahasiswa</h3>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Info Box -->
+          <div class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-primary">Kontak Redaksi &amp; Humas</h3>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Kirimkan rilis kegiatan fakultas atau prestasi mahasiswa melalui surat elektronik resmi redaksi.
+            </p>
+            <span class="font-mono text-mono-md text-on-surface">redaksi@uri.ac.id</span>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- Footer (Shell Parity) -->
+    <footer id="sistem-informasi" class="bg-primary text-on-primary border-t-4 border-accent">
+      <div class="max-w-7xl mx-auto px-page-margin py-section grid grid-cols-12 gap-gutter-xl">
+        <div class="col-span-4 flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-10 h-10 rounded bg-accent text-on-accent flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">account_balance</span>
+            </div>
+            <span class="font-headline text-title-lg text-on-primary">UNIVERSITAS REPUBLIK INDONESIA</span>
+          </div>
+          <p class="font-body text-body-md text-on-primary-container">
+            Jl. Merdeka Raya No. 17, Kampus Terpadu Nusantara, Jakarta Selatan 12950, Indonesia.
+          </p>
+          <p class="font-mono text-mono-md text-accent">NPSN: 001099 • Akreditasi: Unggul</p>
+        </div>
+
+        <div class="col-span-3 flex flex-col gap-gutter-sm">
+          <h3 class="font-label text-label-lg text-accent uppercase">Sistem Informasi</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-md text-on-primary-container">
+            <li><a href="#sistem-informasi" class="hover:text-on-primary transition-colors">SIAKAD (Sistem Informasi Akademik)</a></li>
+            <li><a href="#sistem-informasi" class="hover:text-on-primary transition-colors">E-Learning &amp; LMS URI</a></li>
+            <li><a href="#sistem-informasi" class="hover:text-on-primary transition-colors">Perpustakaan Digital (E-Library)</a></li>
+            <li><a href="#sistem-informasi" class="hover:text-on-primary transition-colors">Repository Riset &amp; Jurnal</a></li>
+            <li><a href="#sistem-informasi" class="hover:text-on-primary transition-colors">Sistem Informasi Kepegawaian</a></li>
+          </ul>
+        </div>
+
+        <div class="col-span-3 flex flex-col gap-gutter-sm">
+          <h3 class="font-label text-label-lg text-accent uppercase">Layanan &amp; Portal</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-md text-on-primary-container">
+            <li><a href="../beranda/Beranda.html#program-studi" class="hover:text-on-primary transition-colors">Penerimaan Mahasiswa Baru (PMB)</a></li>
+            <li><a href="DaftarDanDetailBerita.html" class="hover:text-on-primary transition-colors">Pusat Berita &amp; Siaran Pers</a></li>
+            <li><a href="../beranda/Beranda.html#pengumuman" class="hover:text-on-primary transition-colors">Pengumuman Akademik</a></li>
+            <li><a href="../beranda/Beranda.html#fasilitas" class="hover:text-on-primary transition-colors">Layanan Kemahasiswaan</a></li>
+            <li><a href="../login-admin/LoginAdmin.html" class="hover:text-accent transition-colors">Panel Administrasi Konten</a></li>
+          </ul>
+        </div>
+
+        <div class="col-span-2 flex flex-col gap-gutter-sm">
+          <h3 class="font-label text-label-lg text-accent uppercase">Kontak Resmi</h3>
+          <ul class="flex flex-col gap-2 font-body text-body-md text-on-primary-container">
+            <li>Telp: (021) 5082-1945</li>
+            <li>Email: humas@uri.ac.id</li>
+            <li>Senin–Jumat: 08.00–16.00 WIB</li>
+          </ul>
+        </div>
+      </div>
+      <div class="bg-primary-container border-t border-primary">
+        <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between font-body text-body-sm text-on-primary-container">
+          <span>© 2026 Universitas Republik Indonesia. Seluruh hak cipta dilindungi.</span>
+          <span>Portal Resmi Pendidikan Tinggi Nasional</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script data-stitch-original-script="d29f469029ceb80e===../../images/news_graduation.jpg|||323fe36104b4827e===../../images/news_research.jpg|||6bae1557c7c4133f===../../images/news_conference.jpg|||19c5673a55f55ace===../../images/facility_library.jpg">
+    const newsData = [
+      {
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrBaSmltCV4fEthW1WV03JA3YdOAADqcuBGPl2W0wKeavll0b6jvR8Y_EbdjjeaMtyZ__Op4iUmsygU9M36iBr4AjxXq0joYaMnHioYmX5jLXZBHmFZ5iMcVkI0i2_eA2eE8-3W62I2LRpl4fimyTp9upl45BVow8imITIa3rKGIyhBNPXSPVnCtZvIqzU9VIy77f38qRSwhICourkX9DZeEbgQ7U19xUWrImCLeKh4qPrXxDJpTNZB1Xw',
+        category: 'Institusi',
+        date: '11 Desember 2026',
+        author: 'Oleh Biro Humas & Protokol URI',
+        title: 'URI Kukuhkan 2.450 Wisudawan Periode Desember 2026 di Auditorium Utama',
+        paragraphs: [
+          '<strong>JAKARTA</strong> — Universitas Republik Indonesia (URI) secara resmi mengukuhkan 2.450 lulusan dari program Sarjana, Magister, dan Doktor pada upacara wisuda periode Desember 2026 yang diselenggarakan di Auditorium Utama Kampus Terpadu Nusantara.',
+          'Dalam pidato pengukuhannya, Rektor Prof. Dr. Ir. Agung Pratama, M.Sc. menyampaikan bahwa sebanyak 38 persen lulusan tahun ini berhasil meraih predikat kelulusan dengan pujian (cumlaude) serta menghasilkan lebih dari 410 publikasi ilmiah terindeks nasional dan internasional.',
+          'Selain pengukuhan lulusan, universitas juga memberikan penghargaan Adhi Karya Akademik kepada 12 mahasiswa berprestasi di bidang inovasi teknologi bersih, kebijakan publik, dan kewirausahaan sosial.'
+        ]
+      },
+      {
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrAKF5uj9FzvOY3p89LJlDRz1ukO2iLTkaA0S0b1y2eMIlgv9-aPqxOFskBfcOUv_BZRlWYNZEVPFXskStFm-z_jCz1TmxTVeZc8s19ZIr6qibknFbzNmnVNFsbarF57bx9ermKMLpPosM8IUKbOvFMBnDUG_oIUcqSFKozCepIgJqw3jBTdj_Gevl0MIRLxX_e8Odi6lm1EfuY6rn9yEk973hJDQLfjds1QnHgGfTD-Xx8nzhEK3g',
+        category: 'Riset',
+        date: '08 Desember 2026',
+        author: 'Oleh LPPM Universitas Republik Indonesia',
+        title: 'Inovasi Panel Surya Efisiensi Tinggi Raih Paten Nasional',
+        paragraphs: [
+          '<strong>JAKARTA</strong> — Tim peneliti lintas disiplin Fakultas Teknik Universitas Republik Indonesia berhasil memperoleh hak paten nasional atas pengembangan sel surya hibrida berbahan dasar perovskit-silikon yang dirancang khusus untuk iklim tropis.',
+          'Purwarupa yang diuji selama 14 bulan di laboratorium energi terbarukan URI menunjukkan efisiensi konversi daya mencapai 26,4 persen, jauh melampaui panel konvensional di pasaran saat ini.',
+          'Hasil riset ini siap diimplementasikan secara bertahap untuk menyuplai kebutuhan listrik ramah lingkungan di gedung perkuliahan serta kawasan pedesaan mitra pengabdian masyarakat.'
+        ]
+      },
+      {
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrDnHgkSvLIBRYABdBI1jBz1NLpfoSjvj2VSuUrDnsZNkR13LaX0Ujbzgspyh_HEFrVqS3T3vTs_njFGWfiyBBI37q6GG7OYGb5jsE5XlBdDy2ECD64I6OABYvyTPr9BTgdv-lXZBgoDC1-mHC3JhhxptwU43i58GV5-Q3TQ1Qv5zMXpS6M_8RFE5CACw3HT2nLAW_puR7mFb34UyIbug7goWZ2oRNf9JnlOlIrPNAv3Srqwxsf0rMVfjQ',
+        category: 'Akademik',
+        date: '04 Desember 2026',
+        author: 'Oleh Kantor Urusan Internasional URI',
+        title: 'Simposium Internasional Ekonomi Hijau Digelar di Kampus',
+        paragraphs: [
+          '<strong>JAKARTA</strong> — Fakultas Ekonomi dan Bisnis bersama Fakultas Hukum URI sukses menyelenggarakan Simposium Internasional Ekonomi Hijau dan Tata Kelola Energi Berkelanjutan yang dihadiri 45 pembicara dari 12 negara.',
+          'Forum ilmiah tahunan ini merumuskan rekomendasi kebijakan pembiayaan transisi energi serta penguatan ketahanan pangan berbasis teknologi ramah lingkungan di kawasan Asia Tenggara.',
+          'Seluruh makalah terpilih akan diterbitkan dalam prosiding internasional bereputasi serta menjadi bahan kajian strategis kementerian terkait.'
+        ]
+      },
+      {
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrCryiTlafMdEtzLSgqTXDfBKpS0Rm-a3ogk_F4G8xt4pN33ES0JTT3QnGiurKZqSpolTjMzzupHLH11v9mpVIbOArnhI1rzjZFUz0_YuNZZ0xhJARLayNfrgJ7Bz-j-wkfMhzCmCL3BGNAUM2UqjmbnU768xXjDBi534DRnjrFjvgCqZtMsVpIKhdY4WI6-A3PrpKBHOk7wzhuoqfOoykUNVN1oLW1rIXH_gsatUcDkTUJun_8gqrseDHk',
+        category: 'Akademik',
+        date: '01 Desember 2026',
+        author: 'Oleh UPT Perpustakaan Pusat URI',
+        title: 'Peresmian Layanan Akses Jurnal Global 24 Jam bagi Mahasiswa',
+        paragraphs: [
+          '<strong>JAKARTA</strong> — UPT Perpustakaan Pusat Universitas Republik Indonesia resmi meluncurkan portal akses tunggal repositori ilmiah yang terhubung langsung dengan 28 penerbit jurnal internasional terkemuka.',
+          'Mahasiswa dan dosen kini dapat mengunduh referensi ilmiah secara penuh dari mana saja menggunakan akun SSO SIAKAD tanpa batas waktu akses.',
+          'Inisiatif ini merupakan bagian dari program transformasi digital URI untuk mempercepat produktivitas riset dan kualitas tugas akhir mahasiswa.'
+        ]
+      }
+    ];
+
+    function selectNews(idx) {
+      const item = newsData[idx];
+      document.getElementById('detail-image').src = item.image;
+      document.getElementById('detail-category').textContent = item.category;
+      document.getElementById('detail-date').textContent = item.date;
+      document.getElementById('detail-author').textContent = item.author;
+      document.getElementById('detail-title').textContent = item.title;
+      document.getElementById('detail-body').innerHTML = item.paragraphs.map(p => `<p class="text-pretty">${p}</p>`).join('');
+
+      document.querySelectorAll('.news-item').forEach((el, i) => {
+        if (i === idx) {
+          el.classList.add('bg-primary-soft/60');
+        } else {
+          el.classList.remove('bg-primary-soft/60');
+        }
+      });
+    }
+
+    function filterCategory(cat) {
+      document.querySelectorAll('.news-item').forEach(el => {
+        el.style.display = (cat === 'Semua' || el.dataset.cat === cat) ? 'flex' : 'none';
+      });
+    }
+
+    function searchNews(query) {
+      const q = query.toLowerCase();
+      document.querySelectorAll('.news-item').forEach(el => {
+        el.style.display = el.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
+      });
+    }
+  </script>
+
+
+</body></html>
