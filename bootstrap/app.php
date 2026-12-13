@@ -15,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'role' => EnsureUserHasRole::class,
         ]);
+        $middleware->trustProxies(at: '*');
 
         $middleware->redirectGuestsTo(fn (): string => route('login'));
     })
@@ -22,4 +23,3 @@ return Application::configure(basePath: dirname(__DIR__))
         //
     })->create();
 
-    $middleware->trustProxies(at: '*');
