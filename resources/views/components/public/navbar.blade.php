@@ -8,16 +8,8 @@
     ];
 @endphp
 <div class="bg-primary-container text-on-primary-container">
-    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 text-xs sm:px-6 lg:px-8">
-        <div class="flex items-center gap-5">
-            <a class="hidden items-center gap-2 sm:flex" href="tel:+622150821945"><span class="text-accent">☎</span> (021) 5082-1945</a>
-            <a class="items-center gap-2" href="mailto:humas@uri.ac.id"><span class="text-accent">✉</span> humas@uri.ac.id</a>
-        </div>
-        <div class="flex items-center gap-4">
-            <a class="hidden transition hover:text-white sm:inline" href="#sistem-informasi">SIAKAD</a>
-            <a class="hidden transition hover:text-white sm:inline" href="#sistem-informasi">Perpustakaan</a>
-            <a class="font-bold text-accent transition hover:underline" href="#sistem-informasi">Portal Admin</a>
-        </div>
+    <div class="mx-auto flex max-w-7xl items-center justify-end gap-4 px-4 py-2 text-xs sm:px-6 lg:px-8">
+        <a class="font-bold text-accent transition hover:underline" href="{{ route('login') }}">Portal Admin</a>
     </div>
 </div>
 <header x-data="{ open: false }" @keydown.escape.window="open = false" class="sticky top-0 z-40 border-b-2 border-accent bg-primary text-white">
@@ -26,7 +18,6 @@
             <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded bg-accent font-display text-2xl font-bold text-primary">URI</span>
             <span class="flex min-w-0 flex-col">
                 <span class="truncate font-display text-lg font-bold leading-tight sm:text-xl">UNIVERSITAS REPUBLIK INDONESIA</span>
-                <span class="hidden text-xs text-on-primary-container sm:block">Unggul, Berintegritas, Mengabdi untuk Bangsa</span>
             </span>
         </a>
         <nav aria-label="Navigasi utama" class="hidden items-center gap-6 lg:flex">

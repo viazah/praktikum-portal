@@ -28,8 +28,8 @@ testimonials, site_links
 Responsif, validasi di server, CSRF, hash password, paginasi, slug unik.
 
 ## 8. Teknologi
-Laravel 13, Blade, Tailwind CSS, Alpine.js, MySQL (lokal).
-Kode harus portabel ke PostgreSQL: pakai Eloquent, hindari SQL khusus MySQL.
+Laravel 13, Blade, Tailwind CSS, Alpine.js, PostgreSQL melalui Supabase.
+Gunakan Eloquent dan migration yang portabel; hindari SQL khusus vendor database.
 
 ## 9. Di luar lingkup
 PMB online, SIAKAD, pembayaran.

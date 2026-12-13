@@ -15,11 +15,22 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $email = config('admin.email');
+        $password = config('admin.password');
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        if (! is_string($email) || filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+            throw new \RuntimeException('ADMIN_EMAIL harus diisi dengan alamat email yang valid di file .env.');
+        }
+
+        if (! is_string($password) || $password === '') {
+            throw new \RuntimeException('ADMIN_PASSWORD harus diisi di file .env.');
+        }
+
+        $admin = User::firstOrNew(['email' => $email]);
+        $admin->forceFill([
+            'name' => 'Administrator',
+            'password' => $password,
+            'role' => User::ROLE_ADMIN,
+        ])->save();
     }
 }
